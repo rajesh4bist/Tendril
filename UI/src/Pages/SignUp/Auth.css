@@ -304,7 +304,7 @@
     display: flex;
     justify-content: flex-end;
     /* margin-top: -5px; */
-    font-size: 10px;
+    font-size: 14px;
 }
 
 .auth-error {

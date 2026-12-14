@@ -67,7 +67,8 @@ public class UserController {
     }
 
     @DeleteMapping("/deleteAccount")
-    public ResponseEntity<?> deleteUser() {
-        return null;
+    public ResponseEntity<?> deleteUser(@RequestBody LoginRequest deleteAccountRequest) {
+        String userDeletionStatus = userService.deleteAccount(deleteAccountRequest);
+        return ResponseEntity.ok("Account deleted successfully");
     }
 }

@@ -2,13 +2,32 @@ package com.example.eCommerce.UserInfo;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String name;
+
+    @Column(unique = true)
+    private String email;
+
+    private String password;
+    private Boolean deactivated;
+
+    public LocalDateTime getDeletedAt() {
+        return deletedAt;
+    }
+
+    public void setDeletedAt(LocalDateTime deletedAt) {
+        this.deletedAt = deletedAt;
+    }
+
+    private Boolean Deleted;
+
+    private LocalDateTime deletedAt;
 
     public Boolean getDeleted() {
         return Deleted;
@@ -17,13 +36,6 @@ public class User {
     public void setDeleted(Boolean deleted) {
         Deleted = deleted;
     }
-
-    @Column(unique = true)
-    private String email;
-    private String password;
-    private Boolean deactivated;
-    private Boolean Deleted;
-
 
     public String getPassword() {
         return password;

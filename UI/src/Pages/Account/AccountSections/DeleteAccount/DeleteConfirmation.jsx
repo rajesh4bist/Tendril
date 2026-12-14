@@ -46,10 +46,6 @@ const DeleteConfirmation = ({ showDeleteModal, setShowDeleteModal, email, onDele
         }
     }
 
-    // useEffect(() => {
-    //     console.log("Error state:", error)
-    // }, [error])
-
     return (
         <>
             {

@@ -3,7 +3,6 @@ import './AccountPage.css'
 import AccountDetailsSection from './AccountSections/AccountDetails'
 import SecuritySection from './AccountSections/SecuritySection'
 import NotificationsSection from './AccountSections/NotificationsSection'
-import SellProducts from './AccountSections/SellProductsSection'
 import DeleteSection from './AccountSections/DeleteAccount/DeleteSection'
 import DeleteConfirmation from './AccountSections/DeleteAccount/DeleteConfirmation'
 import ProfileHeader from './ProfileMainHeader'
@@ -60,9 +59,6 @@ const AccountPage = ({ userResponse, setUserResponse }) => {
 
                         {/* Notifications Section */}
                         <NotificationsSection activeTab={activeTab} Toggle={Toggle} />
-
-                        {/* Sell Products Section */}
-                        <SellProducts activeTab={activeTab} />
 
                         {/* Delete Section */}
                         <DeleteSection activeTab={activeTab} setShowDeleteModal={setShowDeleteModal} />

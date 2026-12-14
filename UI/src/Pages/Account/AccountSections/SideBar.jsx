@@ -2,7 +2,6 @@ const TABS = [
     { id: 'profile', label: 'Profile' },
     { id: 'security', label: 'Security' },
     { id: 'notifications', label: 'Notifications' },
-    { id: 'sell', label: 'Sell Your Products' },
     { id: 'danger', label: 'Delete Account' },
 ]
 

@@ -10,6 +10,7 @@ import com.example.eCommerce.exception.UnauthorizedException;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.Map;
 import java.util.Objects;
@@ -132,6 +133,19 @@ public class UserService {
             throw new BadRequestException("Incorrect password");
         }
         return "Password updated successfully.";
+    }
+
+    //Delete Account
+    public String deleteAccount( LoginRequest deleteAccountRequest) {
+        User currentUser = userRepository.getUserByEmail(deleteAccountRequest.getEmail());
+
+        if (!Objects.equals(deleteAccountRequest.getPassword(), currentUser.getPassword())) {
+            throw new BadRequestException("Incorrect Password");
+        }
+
+        currentUser.setDeleted(true);
+        currentUser.setDeletedAt(LocalDateTime.now());
+        return ("Account deleted successfully");
     }
 
 

@@ -2,8 +2,6 @@ import './App.css'
 import { Routes, Route, Navigate, useLocation } from 'react-router'
 import Header from './Components/HeaderMain'
 import HomePage from './Pages/Home/HomePageMain'
-import SignUp from './Pages/SignUp/SignUp'
-import Login from './Pages/SignUp/Login'
 import { useState, useEffect } from 'react'
 import AccountPage from './Pages/Account/Account'
 import SignUpMain from './Pages/SignUp/SignUpMain'
@@ -34,8 +32,6 @@ function App() {
   return (
     <>
       {userResponse && <Header userResponse={userResponse} />}
-
-      {/* <Header userResponse={userResponse}></Header> */}
 
       <main className="main-content">
         <Routes>
