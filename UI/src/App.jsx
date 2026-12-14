@@ -1,13 +1,13 @@
 import './App.css'
-import { Routes, Route, useLocation } from 'react-router'
+import { Routes, Route, Navigate, useLocation } from 'react-router'
 import Header from './Components/HeaderMain'
 import HomePage from './Pages/Home/HomePageMain'
-import Orders from './Pages/OrdersPage/Orders'
-import Cart from './Pages/Cart/Cart'
 import SignUp from './Pages/SignUp/SignUp'
 import Login from './Pages/SignUp/Login'
 import { useState, useEffect } from 'react'
 import AccountPage from './Pages/Account/Account'
+import SignUpMain from './Pages/SignUp/SignUpMain'
+import LoginMain from './Pages/SignUp/LoginMain'
 
 
 function App() {
@@ -33,16 +33,20 @@ function App() {
 
   return (
     <>
-      {!hideHeader && <Header userResponse={userResponse} />}
+      {userResponse && <Header userResponse={userResponse} />}
+
       {/* <Header userResponse={userResponse}></Header> */}
 
       <main className="main-content">
         <Routes>
-          <Route path='/' element={<HomePage />}></Route>
-          <Route path='orders' element={<Orders />}></Route>
-          <Route path='cart' element={<Cart />}></Route>
-          <Route path='signup' element={<SignUp />}></Route>
-          <Route path='login' element={<Login setUserResponse={setUserResponse} />}></Route>
+          <Route path="/" element={userResponse ? <HomePage />
+            :
+            <LoginMain setUserResponse={setUserResponse} />
+          }
+          />
+
+          <Route path="/signup" element={userResponse ? <Navigate to="/" replace /> : <SignUpMain />} />
+
           <Route path='account' element={<AccountPage userResponse={userResponse} setUserResponse={setUserResponse} />}></Route>
         </Routes>
       </main>
