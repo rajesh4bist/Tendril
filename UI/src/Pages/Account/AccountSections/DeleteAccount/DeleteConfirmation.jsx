@@ -25,6 +25,10 @@ const DeleteConfirmation = ({ showDeleteModal, setShowDeleteModal, email, onDele
     }
 
     const handleDeleteAccount = async (e) => {
+        
+        console.log("Email:", email);
+        console.log("Password entered:", !!password);
+
         e.preventDefault()
         setDeleting(true)
         setError('')

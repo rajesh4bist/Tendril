@@ -136,7 +136,7 @@ public class UserService {
     }
 
     //Delete Account
-    public String deleteAccount( LoginRequest deleteAccountRequest) {
+    public String deleteAccount(LoginRequest deleteAccountRequest) {
         User currentUser = userRepository.getUserByEmail(deleteAccountRequest.getEmail());
 
         if (!Objects.equals(deleteAccountRequest.getPassword(), currentUser.getPassword())) {
@@ -145,6 +145,9 @@ public class UserService {
 
         currentUser.setDeleted(true);
         currentUser.setDeletedAt(LocalDateTime.now());
+
+        userRepository.save(currentUser);
+
         return ("Account deleted successfully");
     }
 

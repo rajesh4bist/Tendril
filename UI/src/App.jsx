@@ -43,7 +43,9 @@ function App() {
 
           <Route path="/signup" element={userResponse ? <Navigate to="/" replace /> : <SignUpMain />} />
 
-          <Route path='account' element={<AccountPage userResponse={userResponse} setUserResponse={setUserResponse} />}></Route>
+          <Route path='account' element={<AccountPage
+            userResponse={userResponse}
+            setUserResponse={setUserResponse} />}></Route>
         </Routes>
       </main>
     </>

@@ -22,7 +22,7 @@ const Toggle = ({ checked, onChange, label }) => (
     </button>
 )
 
-const AccountPage = ({ userResponse, setUserResponse }) => {
+const AccountPage = ({ userResponse, setUserResponse}) => {
     const [activeTab, setActiveTab] = useState('profile')
 
     const [profile, setProfile] = useState(null)
