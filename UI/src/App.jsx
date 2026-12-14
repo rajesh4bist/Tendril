@@ -1,7 +1,7 @@
 import './App.css'
-import { Routes, Route } from 'react-router'
-import HomePage from './Pages/Home/HomePage'
-import Header from './Components/header'
+import { Routes, Route, useLocation } from 'react-router'
+import Header from './Components/HeaderMain'
+import HomePage from './Pages/Home/HomePageMain'
 import Orders from './Pages/OrdersPage/Orders'
 import Cart from './Pages/Cart/Cart'
 import SignUp from './Pages/SignUp/SignUp'
@@ -9,7 +9,11 @@ import Login from './Pages/SignUp/Login'
 import { useState, useEffect } from 'react'
 import AccountPage from './Pages/Account/Account'
 
+
 function App() {
+
+  const location = useLocation();
+  const hideHeader = ['/signup', '/login'].includes(location.pathname);
 
   const [userResponse, setUserResponse] = useState(() => {
     const email = localStorage.getItem('userEmail')
@@ -29,7 +33,8 @@ function App() {
 
   return (
     <>
-      <Header userResponse={userResponse} />
+      {!hideHeader && <Header userResponse={userResponse} />}
+      {/* <Header userResponse={userResponse}></Header> */}
 
       <main className="main-content">
         <Routes>

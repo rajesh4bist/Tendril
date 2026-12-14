@@ -5,7 +5,7 @@ import SecuritySection from './AccountSections/SecuritySection'
 import NotificationsSection from './AccountSections/NotificationsSection'
 import SellProducts from './AccountSections/SellProductsSection'
 import DeleteSection from './AccountSections/DeleteAccount/DeleteSection'
-import DeleteConfirmation from './AccountSections/DeleteConfirmation'
+import DeleteConfirmation from './AccountSections/DeleteAccount/DeleteConfirmation'
 import ProfileHeader from './ProfileMainHeader'
 import SideBar from './AccountSections/SideBar'
 
