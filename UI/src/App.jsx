@@ -5,8 +5,6 @@ import Header from './Components/Header'
 import HomePage from './Pages/Home/HomePageMain'
 import { useState, useEffect } from 'react'
 import AccountPage from './Pages/Account/Account'
-// import SignUpMain from './Pages/SignUp/SignUpMain'
-// import LoginMain from './Pages/SignUp/LoginMain'
 import SignUpMain from './Pages/SignUp/SignUp'
 import LoginMain from './Pages/SignUp/Login'
 
