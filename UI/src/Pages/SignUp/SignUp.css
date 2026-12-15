@@ -1,0 +1,285 @@
+/* Tendril auth pages: light, plain, one accent colour.
+   To re-colour, change the variables below. */
+
+.auth-page {
+    --auth-bg: var(--tn-bg-page, #e8e4da);
+    --auth-card: var(--tn-surface, #f6f3ec);
+    --auth-line: var(--tn-line, #d3cdbf);
+    --auth-field: var(--tn-surface-sunk, #e8e4da);
+    --auth-text: var(--tn-text, #25221c);
+    --auth-muted: var(--tn-text-dim, #6a6458);
+    --auth-accent: var(--tn-accent, #2f6b4a);
+    --auth-accent-hover: var(--tn-accent-hover, #265a3e);
+    --auth-on-accent: var(--tn-on-accent, #f6f3ec);
+    --auth-error: #c5221f;
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 32px 6%;
+    background: var(--auth-bg);
+    color: var(--auth-text);
+    font-family: var(--tn-font-body, 'Instrument Sans', system-ui, sans-serif);
+}
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+    align-items: center;
+    gap: 72px;
+    width: 100%;
+    max-width: 980px;
+}
+
+.auth-page a:focus-visible,
+.auth-submit:focus-visible {
+    outline: 2px solid var(--auth-accent);
+    outline-offset: 3px;
+}
+
+/* Left: wordmark and a line or two */
+
+.auth-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.auth-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    color: var(--auth-accent);
+    font-family: var(--tn-font-display, 'Bricolage Grotesque', system-ui, sans-serif);
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+}
+
+.auth-brand svg {
+    width: 44px;
+    height: 44px;
+}
+
+.intro-content h1 {
+    max-width: 16em;
+    margin: 0;
+    font-family: var(--tn-font-display, 'Bricolage Grotesque', system-ui, sans-serif);
+    font-size: clamp(24px, 2.4vw, 30px);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+.intro-description {
+    max-width: 26em;
+    margin: 14px 0 0;
+    color: var(--auth-muted);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.auth-quote {
+    max-width: 26em;
+    margin: 28px 0 0;
+}
+
+.auth-quote p {
+    margin: 0 0 6px;
+    color: var(--auth-muted);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.auth-quote cite {
+    color: var(--auth-muted);
+    font-size: 13px;
+    font-style: normal;
+}
+
+.auth-quote cite::before {
+    content: '\2014\00a0';
+}
+
+/* Right: the card */
+
+.auth-form-section {
+    display: flex;
+    align-items: center;
+}
+
+.auth-card {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 28px 28px 0;
+    overflow: hidden;
+    border: 1px solid var(--auth-line);
+    border-radius: 16px;
+    background: var(--auth-card);
+}
+
+.auth-card-heading {
+    margin-bottom: 22px;
+}
+
+.auth-card-heading h2 {
+    margin: 0 0 4px;
+    font-family: var(--tn-font-display, 'Bricolage Grotesque', system-ui, sans-serif);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.auth-card-heading p {
+    margin: 0;
+    color: var(--auth-muted);
+    font-size: 14px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.auth-field label {
+    color: var(--auth-muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.auth-field input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid var(--auth-line);
+    border-radius: 6px;
+    outline: none;
+    background: var(--auth-field);
+    color: var(--auth-text);
+    font: inherit;
+    font-size: 15px;
+}
+
+.auth-field input::placeholder {
+    color: #6a6458;
+}
+
+.auth-field input:focus {
+    border-color: var(--auth-accent);
+    background: var(--auth-card);
+    box-shadow: 0 0 0 1px var(--auth-accent);
+}
+
+.login-options {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -4px;
+    font-size: 13px;
+}
+
+.login-forgot,
+.auth-switch a {
+    color: var(--auth-accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-forgot:hover,
+.auth-switch a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.auth-error {
+    margin: 0;
+    color: var(--auth-error);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.auth-submit {
+    width: 100%;
+    height: 46px;
+    margin-top: 4px;
+    border: none;
+    border-radius: 6px;
+    background: var(--auth-accent);
+    color: var(--auth-on-accent);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.auth-submit:hover:not(:disabled) {
+    background: var(--auth-accent-hover);
+}
+
+.auth-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* "Don't have an account?" strip along the bottom of the card */
+
+.auth-switch {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 24px -28px 0;
+    padding: 18px;
+    border-top: 1px solid var(--auth-line);
+    background: var(--auth-field);
+    color: var(--auth-muted);
+    font-size: 14px;
+}
+
+/* Small screens: wordmark on top, card below */
+
+@media (max-width: 860px) {
+    .auth-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        max-width: 400px;
+    }
+
+    .auth-intro {
+        align-items: center;
+        gap: 8px;
+        text-align: center;
+    }
+
+    .auth-brand {
+        font-size: 36px;
+    }
+
+    .auth-brand svg {
+        width: 34px;
+        height: 34px;
+    }
+
+    .intro-content h1 {
+        margin: 0 auto;
+        font-size: 20px;
+    }
+
+    .intro-description,
+    .auth-quote {
+        display: none;
+    }
+}
