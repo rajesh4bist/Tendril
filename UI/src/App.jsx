@@ -1,6 +1,5 @@
 import './App.css'
 import { Routes, Route, Navigate, useLocation } from 'react-router'
-// import Header from './Components/HeaderMain'
 import Header from './Components/Header'
 import HomePage from './Pages/Home/HomePageMain'
 import { useState, useEffect } from 'react'
@@ -11,8 +10,6 @@ import LoginMain from './Pages/SignUp/Login'
 
 function App() {
 
-  const location = useLocation();
-  const hideHeader = ['/signup', '/login'].includes(location.pathname);
 
   const [userResponse, setUserResponse] = useState(() => {
     const email = localStorage.getItem('userEmail')
@@ -32,7 +29,7 @@ function App() {
 
   return (
     <>
-      {userResponse && <Header userResponse={userResponse} />}
+      {userResponse && <Header userResponse={userResponse} setUserResponse={setUserResponse} />}
 
       <main className="main-content">
         <Routes>
@@ -42,7 +39,8 @@ function App() {
           }
           />
 
-          <Route path="/signup" element={userResponse ? <Navigate to="/" replace /> : <SignUpMain />} />
+          <Route path="/signup" element={userResponse ? <Navigate to="/" replace />
+            : <SignUpMain userResponse={userResponse} setUserResponse={setUserResponse} />} />
 
           <Route path='account' element={<AccountPage
             userResponse={userResponse}

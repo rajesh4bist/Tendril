@@ -3,7 +3,7 @@ import axios from 'axios'
 import './SignUp.css'
 import { useState } from 'react'
 
-const SignUpMain = () => {
+const SignUpMain = ({ userResponse, setUserResponse }) => {
     const [user, setUser] = useState({
         name: "",
         email: "",
@@ -46,7 +46,9 @@ const SignUpMain = () => {
                 'http://localhost:8080/users/signup',
                 user
             );
+            setUserResponse(response.data)
             console.log(response.data);
+            navigate("/", { replace: true });
         } catch (error) {
             setError(error.response?.data || "Unable to connect to server");
             console.error(error);

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import './HomePage.css'
+import './HomePageMain.css'
 
 // Placeholder data so the layout has something to show.
 // Replace with data from your backend / socket connection later.

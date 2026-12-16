@@ -20,9 +20,9 @@ public class UserController {
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<String> createUser(@RequestBody SignupRequest request) {
-        userService.createUser(request);
-        return ResponseEntity.ok("User Created");
+    public ResponseEntity<?> createUser(@RequestBody SignupRequest request) {
+        SignUpResponseDto signUpResponse = userService.createUser(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(signUpResponse);
     }
 
     @PostMapping("/login")

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink } from 'react-router'
-import './header.css'
+import { Link, NavLink, useNavigate } from 'react-router'
+import './Header.css'
 
 const SITE_NAME = 'Tendril'
 
@@ -37,7 +37,7 @@ const STATUSES = [
     { key: 'dnd', label: 'Do not disturb' },
 ]
 
-const Header = ({ userResponse, onNewChat, onLogout }) => {
+const Header = ({ userResponse, onNewChat, setUserResponse }) => {
     const [openMenu, setOpenMenu] = useState(null) // 'notifications' | 'account' | null
     const [status, setStatus] = useState('online')
     const searchRef = useRef(null)
@@ -64,6 +64,18 @@ const Header = ({ userResponse, onNewChat, onLogout }) => {
     }, [])
 
     const toggleMenu = (name) => setOpenMenu((prev) => (prev === name ? null : name))
+
+    const navigate = useNavigate();
+
+    const onLogout = () => {
+
+        localStorage.removeItem('userEmail');
+        localStorage.removeItem('userName');
+
+        setUserResponse(null);
+
+        navigate('/');
+    }
 
     return (
         <header className="header">

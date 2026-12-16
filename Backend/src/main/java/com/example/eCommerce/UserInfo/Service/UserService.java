@@ -27,7 +27,7 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    public User createUser(SignupRequest request) {
+    public SignUpResponseDto createUser(SignupRequest request) {
 
         if (!Objects.equals(request.getPassword(), request.getConfirmPassword())) {
             throw new BadRequestException("Passwords do not match");
@@ -40,8 +40,15 @@ public class UserService {
         user.setEmail(request.getEmail());
         user.setPassword(request.getPassword());
 
-        User userRequest = userRepository.save(user);
-        return userRequest;
+        SignUpResponseDto signUpResponse = mapToSignUpResponseDto(userRepository.save(user));
+        return signUpResponse;
+    }
+
+    private SignUpResponseDto mapToSignUpResponseDto(User user) {
+        SignUpResponseDto response = new SignUpResponseDto();
+        response.setName(user.getName());
+        response.setEmail(user.getEmail());
+        return response;
     }
 
     private LoginResponseDto mapToLoginResponseDto(User currentUser) {

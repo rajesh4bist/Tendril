@@ -16,6 +16,8 @@ public class User {
 
     private String password;
     private Boolean deactivated;
+    private Boolean Deleted;
+    private LocalDateTime deletedAt;
 
     public LocalDateTime getDeletedAt() {
         return deletedAt;
@@ -24,10 +26,6 @@ public class User {
     public void setDeletedAt(LocalDateTime deletedAt) {
         this.deletedAt = deletedAt;
     }
-
-    private Boolean Deleted;
-
-    private LocalDateTime deletedAt;
 
     public Boolean getDeleted() {
         return Deleted;

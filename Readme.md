@@ -7,6 +7,7 @@
 <p align="center">
   A full-stack real-time chatting application built using React and Spring Boot.
 </p>
-
+<p>
 Uses MySQL for persistent data storage.
 Currently under development. 🚧
+</p>
