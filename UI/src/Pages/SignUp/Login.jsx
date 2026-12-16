@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router'
-import './SignUp.css'
+import './Auth.css'
 import axios from 'axios'
 import { useState } from 'react'
 

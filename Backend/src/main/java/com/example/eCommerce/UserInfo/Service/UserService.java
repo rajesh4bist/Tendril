@@ -3,10 +3,7 @@ package com.example.eCommerce.UserInfo.Service;
 import com.example.eCommerce.UserInfo.DTO.*;
 import com.example.eCommerce.UserInfo.Repository.UserRepository;
 import com.example.eCommerce.UserInfo.User;
-import com.example.eCommerce.exception.BadRequestException;
-import com.example.eCommerce.exception.ResourceAlreadyExistsException;
-import com.example.eCommerce.exception.ResourceNotFoundException;
-import com.example.eCommerce.exception.UnauthorizedException;
+import com.example.eCommerce.exception.*;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -29,12 +26,21 @@ public class UserService {
 
     public SignUpResponseDto createUser(SignupRequest request) {
 
+        User existingUser = userRepository.getUserByEmail(request.getEmail());
+
+        if (existingUser != null) {
+            if (existingUser.getDeleted() == true &&
+                    existingUser.getDeletedAt() != null &&
+                    existingUser.getDeletedAt().plusDays(30).isAfter(LocalDateTime.now())) {
+                throw new AccountPendingDeletionException("Scheduled for deletion.");
+            }
+            throw new BadRequestException("Email already exists");
+        }
+
         if (!Objects.equals(request.getPassword(), request.getConfirmPassword())) {
             throw new BadRequestException("Passwords do not match");
         }
-        if (userRepository.existsByEmail(request.getEmail())) {
-            throw new BadRequestException("Email already exists");
-        }
+
         User user = new User();
         user.setName(request.getName());
         user.setEmail(request.getEmail());

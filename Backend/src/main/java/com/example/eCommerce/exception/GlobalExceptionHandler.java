@@ -1,5 +1,6 @@
 package com.example.eCommerce.exception;
 
+import com.example.eCommerce.UserInfo.DTO.ApiError;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -41,6 +42,18 @@ public class GlobalExceptionHandler {
         return ResponseEntity.
                 status(HttpStatus.UNAUTHORIZED).
                 body(e.getMessage());
+    }
+
+    @ExceptionHandler(AccountPendingDeletionException.class)
+    public ResponseEntity<ApiError> handleAccountPendingDeletion(
+            AccountPendingDeletionException e) {
+
+        ApiError error = new ApiError(
+                "ACCOUNT_PENDING_DELETION",
+                e.getMessage()
+        );
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
     }
 
     @ExceptionHandler(Exception.class)

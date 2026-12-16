@@ -249,6 +249,106 @@
     font-size: 14px;
 }
 
+.auth-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(31, 42, 36, 0.55);
+}
+
+.auth-modal {
+    width: 100%;
+    max-width: 400px;
+    max-height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 28px;
+    background: #f6f3ec;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    /* text-align: center; */
+    text-align: left;   /* was center */
+    animation: modal-pop 0.2s ease-out;
+}
+
+.auth-modal h2 {
+    margin: 0 0 12px;
+    font-size: 1.35rem;
+    color: #1f3d2f;
+}
+
+.auth-modal p {
+    margin: 0 0 12px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #4a554e;
+    text-wrap: pretty; 
+}
+
+.auth-modal button {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    border: 1px solid #2f6b4f;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.auth-modal button:first-of-type {
+    margin-top: 20px;
+    background: #2f6b4f;
+    color: #fff;
+}
+
+.auth-modal button:last-of-type {
+    background: transparent;
+    color: #2f6b4f;
+    /* padding: 12px 14px;
+    background: rgba(47, 107, 79, 0.08);
+    border-left: 3px solid #2f6b4f;
+    border-radius: 6px; */
+}
+.auth-modal button {
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.auth-modal button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(47, 107, 79, 0.25);
+}
+
+.auth-modal button:first-of-type:hover {
+    background: #255741;                  /* darker green */
+}
+
+.auth-modal button:last-of-type:hover {
+    background: rgba(47, 107, 79, 0.1);   /* light green tint */
+}
+
+.auth-modal button:active {
+    transform: translateY(0);             /* presses back down on click */
+    box-shadow: none;
+}
+
+@keyframes modal-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
 /* Small screens: wordmark on top, card below */
 
 @media (max-width: 860px) {

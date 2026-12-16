@@ -1,6 +1,7 @@
 package com.example.eCommerce.UserInfo.Controller;
 
 import com.example.eCommerce.UserInfo.DTO.*;
+import com.example.eCommerce.UserInfo.Repository.UserRepository;
 import com.example.eCommerce.UserInfo.Service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,12 +16,13 @@ import java.util.Map;
 public class UserController {
     private final UserService userService;
 
-    public UserController(UserService userService) {
+    public UserController(UserService userService, UserRepository userRepository) {
         this.userService = userService;
     }
 
     @PostMapping("/signup")
     public ResponseEntity<?> createUser(@RequestBody SignupRequest request) {
+
         SignUpResponseDto signUpResponse = userService.createUser(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(signUpResponse);
     }
@@ -31,8 +33,7 @@ public class UserController {
         LoginResponseDto user = userService.getUser(request);
 
         if (user == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).
-                    body("Incorrect password");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Incorrect password");
         }
         return ResponseEntity.ok(user);
     }
@@ -53,8 +54,7 @@ public class UserController {
     @PutMapping("/editAccount")
     public ResponseEntity<?> editAccountDetails(@RequestBody EditAccountDetailsRequestDto editAccountDetailsDto) {
 
-        EditAccountDetailsResponseDto editAccountDetailsResponseDto
-                = userService.editAccountDetails(editAccountDetailsDto);
+        EditAccountDetailsResponseDto editAccountDetailsResponseDto = userService.editAccountDetails(editAccountDetailsDto);
         return ResponseEntity.ok(editAccountDetailsResponseDto);
     }
 

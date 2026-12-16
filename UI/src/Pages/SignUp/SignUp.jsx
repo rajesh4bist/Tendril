@@ -1,6 +1,6 @@
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import axios from 'axios'
-import './SignUp.css'
+import './Auth.css'
 import { useState } from 'react'
 
 const SignUpMain = ({ userResponse, setUserResponse }) => {
@@ -13,6 +13,8 @@ const SignUpMain = ({ userResponse, setUserResponse }) => {
     const [loading, setLoading] = useState(false);
     const [match, setMatch] = useState(true);
     const [error, setError] = useState(null);
+    const [showGraceModal, setShowGraceModal] = useState(false);
+    const navigate = useNavigate();
 
     const takeUser = (e) => {
         const { name, value } = e.target;
@@ -50,8 +52,19 @@ const SignUpMain = ({ userResponse, setUserResponse }) => {
             console.log(response.data);
             navigate("/", { replace: true });
         } catch (error) {
-            setError(error.response?.data || "Unable to connect to server");
+
+            const response = error.response?.data;
+
+            if (response?.code === "ACCOUNT_PENDING_DELETION") {
+                setShowGraceModal(true);
+            } else {
+                setError(
+                    response?.message || "Unable to connect to server"
+                );
+            }
+
             console.error(error);
+
         } finally {
             setLoading(false);
         }
@@ -150,6 +163,39 @@ const SignUpMain = ({ userResponse, setUserResponse }) => {
                             {error && (
                                 <p className="auth-error">{error}</p>
                             )}
+
+                            {showGraceModal && (
+                                <div className="auth-modal-overlay">
+                                    <div className="auth-modal">
+                                        <h2>Account Scheduled for Deletion</h2>
+
+                                        <p>
+                                            An account with this email address already exists and is
+                                            currently pending deletion.
+                                        </p>
+
+                                        <p>
+                                            <strong>To restore your account,</strong> simply log in with your
+                                            existing credentials before the 30-day recovery period ends.
+                                        </p>
+
+                                        <button
+                                            type="button"
+                                            onClick={() => navigate("/", { replace: true })}
+                                        >
+                                            Go to Login
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowGraceModal(false)}
+                                        >
+                                            Close
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
 
                             <button
                                 className="auth-submit"
